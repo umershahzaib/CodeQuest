@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CodeQuest — Learn to code by playing</title>
+  <meta name="description" content="CodeQuest turns programming fundamentals into short, playful games. Sort algorithms, squash bugs, program a robot and predict code output. Free, no signup." />
+  <meta name="theme-color" content="#06090f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M24 20 14 32l10 12M40 20l10 12-10 12' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/home" aria-label="CodeQuest home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span class="brand-name">Code<span>Quest</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#/home" data-nav="home">Home</a>
+        <a href="#/games" data-nav="games">Quests</a>
+        <a href="#/playground" data-nav="playground">Playground</a>
+        <a href="#/achievements" data-nav="achievements">Trophies</a>
+      </nav>
+
+      <div class="hud">
+        <div class="hud-level" title="Your level and XP">
+          <span class="hud-badge" id="hud-level">1</span>
+          <div class="hud-xp">
+            <div class="hud-xp-row">
+              <span id="hud-xp">0 XP</span>
+              <span id="hud-next">100 to go</span>
+            </div>
+            <div class="bar"><div class="bar-fill" id="hud-bar" style="width:0%"></div></div>
+          </div>
+        </div>
+        <button class="icon-btn" id="sound-toggle" type="button" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HOME ================= -->
+    <section class="view is-active" data-view="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span> Learn by doing · 100% free</p>
+          <h1>Learn to code by <span class="grad">playing games.</span></h1>
+          <p class="hero-sub">
+            Four bite-sized games that teach real programming thinking — algorithms, debugging,
+            logic and syntax. No lectures, no signup. Just play, fail, retry and level up.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/games">Start your quest <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#/playground">Try the playground</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>4</strong><span>mini-games</span></div>
+            <div><strong>~3 min</strong><span>per quest</span></div>
+            <div><strong>9</strong><span>trophies</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="code-window">
+            <div class="cw-bar">
+              <span class="cw-dot"></span><span class="cw-dot"></span><span class="cw-dot"></span>
+              <em>player.js</em>
+            </div>
+            <div class="cw-code">
+              <div class="cw-line"><span class="ln">1</span><span><span class="c-key">const</span> player = {</span></div>
+              <div class="cw-line"><span class="ln">2</span><span>&nbsp;&nbsp;name: <span class="c-str">"you"</span>,</span></div>
+              <div class="cw-line"><span class="ln">3</span><span>&nbsp;&nbsp;level: <span class="c-num">1</span>,</span></div>
+              <div class="cw-line"><span class="ln">4</span><span>&nbsp;&nbsp;xp: <span class="c-num">0</span>,</span></div>
+              <div class="cw-line"><span class="ln">5</span><span>&nbsp;&nbsp;curiosity: <span class="c-bool">true</span></span></div>
+              <div class="cw-line"><span class="ln">6</span><span>};</span></div>
+              <div class="cw-line"><span class="ln">7</span><span>&nbsp;</span></div>
+              <div class="cw-line"><span class="ln">8</span><span><span class="c-fn">play</span>(player); <span class="c-com">// level up</span></span></div>
+            </div>
+            <div class="cw-float cw-float-1">+10 XP</div>
+            <div class="cw-float cw-float-2">level up!</div>
+          </div>
+          <div class="float-card float-card-1">
+            <span class="fc-icon">🐞</span>
+            <div><strong>Bug squashed</strong><small>off-by-one fixed</small></div>
+          </div>
+          <div class="float-card float-card-2">
+            <span class="fc-icon">⭐</span>
+            <div><strong>Level 3</strong><small>keep going</small></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="quests">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Quests</p>
+            <h2>Pick a game. Learn a skill.</h2>
+          </div>
+          <a class="link-arrow" href="#/games">See all quests <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="games-grid" id="home-games"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2>Three minutes. One new idea.</h2>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Play a challenge</h3>
+            <p>Every game is a tiny puzzle built around one real concept — loops, conditions, functions or data.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Get instant feedback</h3>
+            <p>Wrong answer? You immediately see why. Mistakes are cheap here, and that is exactly the point.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Earn XP &amp; trophies</h3>
+            <p>Level up, unlock achievements and watch your progress bar grow. Progress is saved in your browser.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-banner">
+        <div>
+          <h2>Ready to write your first line?</h2>
+          <p>The playground runs JavaScript right in your browser. No setup, no account.</p>
+        </div>
+        <a class="btn btn-primary" href="#/playground">Open playground</a>
+      </section>
+    </section>
+
+    <!-- ================= GAMES ================= -->
+    <section class="view" data-view="games">
+      <div class="page-head">
+        <p class="eyebrow">Quests</p>
+        <h1>Pick your next challenge</h1>
+        <p>Four short games. Each one trains a real programming skill. Replay any quest to sharpen it.</p>
+      </div>
+
+      <div class="filters" id="game-filters" role="tablist" aria-label="Filter quests">
+        <button class="filter is-active" type="button" data-filter="all">All quests</button>
+        <button class="filter" type="button" data-filter="logic">Logic</button>
+        <button class="filter" type="button" data-filter="debugging">Debugging</button>
+        <button class="filter" type="button" data-filter="algorithms">Algorithms</button>
+        <button class="filter" type="button" data-filter="syntax">Syntax</button>
+      </div>
+
+      <div class="games-grid" id="games-grid"></div>
+
+      <section class="cta-banner">
+        <div>
+          <h2>Want to experiment freely?</h2>
+          <p>Write real JavaScript and see what it prints — with a helpful error message when it breaks.</p>
+        </div>
+        <a class="btn btn-primary" href="#/playground">Try the playground</a>
+      </section>
+    </section>
+
+    <!-- ================= PLAYGROUND ================= -->
+    <section class="view" data-view="playground">
+      <div class="page-head">
+        <p class="eyebrow">Playground</p>
+        <h1>Write code. Break things. Learn.</h1>
+        <p>A tiny JavaScript sandbox that runs locally in your browser. Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run.</p>
+      </div>
+
+      <div class="playground">
+        <div class="pg-editor">
+          <div class="pg-toolbar">
+            <span class="pg-file"><span class="pg-dot"></span> playground.js</span>
+            <div class="pg-actions">
+              <button class="btn btn-ghost btn-sm" id="pg-reset" type="button">Reset</button>
+              <button class="btn btn-primary btn-sm" id="pg-run" type="button">▶ Run</button>
+            </div>
+          </div>
+          <textarea id="pg-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="JavaScript code editor"></textarea>
+          <div class="pg-examples">
+            <span>Examples:</span>
+            <button type="button" data-example="hello">Hello world</button>
+            <button type="button" data-example="fizzbuzz">FizzBuzz</button>
+            <button type="button" data-example="fib">Fibonacci</button>
+            <button type="button" data-example="stars">Star pyramid</button>
+          </div>
+        </div>
+
+        <div class="pg-output">
+          <div class="pg-output-head">
+            <span>Output</span>
+            <button id="pg-clear" type="button">Clear</button>
+          </div>
+          <div class="pg-out" id="pg-out" aria-live="polite">
+            <p class="pg-muted">Press Run to see the output of your code.</p>
+          </div>
+        </div>
+      </div>
+      <p class="fineprint">Everything runs on your machine. Your code is never uploaded anywhere.</p>
+    </section>
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+    <section class="view" data-view="achievements">
+      <div class="page-head">
+        <p class="eyebrow">Trophies</p>
+        <h1>Your progress</h1>
+        <p>Earn XP, unlock trophies and level up. Everything is stored locally in this browser.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Level</span>
+          <strong id="stat-level">1</strong>
+          <span class="stat-sub" id="stat-level-sub">0 / 100 XP this level</span>
+          <div class="bar"><div class="bar-fill" id="stat-bar" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total XP</span>
+          <strong id="stat-xp">0</strong>
+          <span class="stat-sub">keep playing to grow</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Quests completed</span>
+          <strong id="stat-quests">0 / 4</strong>
+          <span class="stat-sub">one of each game</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Trophies</span>
+          <strong id="stat-ach">0 / 9</strong>
+          <span class="stat-sub">collect them all</span>
+        </div>
+      </div>
+
+      <div class="section-head ach-head">
+        <div>
+          <p class="eyebrow">Trophy shelf</p>
+          <h2>Unlocked <span class="muted" id="ach-count">0/9</span></h2>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="reset-progress" type="button">Reset progress</button>
+      </div>
+      <div class="ach-grid" id="achievements-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="brand" href="#/home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span class="brand-name">Code<span>Quest</span></span>
+      </a>
+      <p>Learn to code by playing. Built with plain HTML, CSS and JavaScript.</p>
+      <p class="footer-small">Progress saved in your browser · No accounts, no tracking</p>
+    </div>
+  </footer>
+
+  <!-- Game modal -->
+  <div class="modal" id="game-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="game-title">
+      <header class="modal-head">
+        <div class="modal-title">
+          <p class="eyebrow" id="game-tagline">Quest</p>
+          <h2 id="game-title">Game</h2>
+        </div>
+        <div class="modal-head-right">
+          <div class="dots" id="game-dots" aria-hidden="true"></div>
+          <button class="icon-btn" type="button" data-close aria-label="Close game">✕</button>
+        </div>
+      </header>
+      <div class="modal-body" id="game-body"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/games/sequence.js"></script>
+  <script src="js/games/bugs.js"></script>
+  <script src="js/games/blocks.js"></script>
+  <script src="js/games/output.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
